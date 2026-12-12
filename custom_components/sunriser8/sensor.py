@@ -26,7 +26,7 @@ async def async_setup_entry(
     @callback
     def _add_temperatures() -> None:
         new = [TemperatureSensor(coordinator, rom) for rom in coordinator.data.temperatures if rom not in known]
-        known.update(t.rom for t in new)
+        known.update(t.rom for t in new)  # TemperatureSensor.rom
         if new:
             async_add_entities(new)
 
@@ -68,7 +68,7 @@ class TemperatureSensor(SunriserEntity, SensorEntity):
 
     def __init__(self, coordinator: SunriserCoordinator, rom: str) -> None:
         super().__init__(coordinator, f"temperature_{rom}")
-        self._rom = rom
+        self.rom = rom
         temps = coordinator.data.temperatures
         # The first sensor (by the device's sorting) is "Wassertemperatur", others are numbered.
         first = min(temps.values(), key=lambda t: (t.sorting, t.rom)).rom if temps else rom
@@ -78,5 +78,5 @@ class TemperatureSensor(SunriserEntity, SensorEntity):
 
     @property
     def native_value(self) -> float | None:
-        t = self.coordinator.data.temperatures.get(self._rom)
+        t = self.coordinator.data.temperatures.get(self.rom)
         return t.value if t else None

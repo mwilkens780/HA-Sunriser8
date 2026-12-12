@@ -34,5 +34,15 @@ def channel_label(coordinator: SunriserCoordinator, number: int) -> str:
     if ch and ch.name:
         return ch.name
     if ch and ch.color:
-        return f"{number} ({ch.color.upper()})"
+        return f"{number} ({format_color(ch.color)})"
     return str(number)
+
+
+def format_color(color: str) -> str:
+    """'5500k' -> '5500 K', '465nm' -> '465 nm'."""
+    c = color.strip().lower()
+    if c.endswith("nm"):
+        return f"{c[:-2].strip()} nm"
+    if c.endswith("k"):
+        return f"{c[:-1].strip()} K"
+    return color
