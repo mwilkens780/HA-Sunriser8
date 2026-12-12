@@ -1,0 +1,12 @@
+{
+  "domain": "sunriser8",
+  "name": "SunRiser 8",
+  "codeowners": ["@mwilkens780"],
+  "config_flow": true,
+  "documentation": "https://github.com/mwilkens780/HA-Sunriser8",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/mwilkens780/HA-Sunriser8/issues",
+  "requirements": ["msgpack>=1.0.0"],
+  "version": "0.1.0"
+}

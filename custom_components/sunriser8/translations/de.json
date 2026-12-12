@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SunRiser 8",
+        "description": "Adresse des SunRiser 8 LED-Controllers im Netz.",
+        "data": {
+          "host": "Hostname oder IP-Adresse",
+          "port": "Port",
+          "channels": "Anzahl genutzter Kanäle"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung zum SunRiser. Adresse und Port prüfen.",
+      "not_sunriser": "Das Gerät antwortet, ist aber kein SunRiser 8."
+    },
+    "abort": {
+      "already_configured": "Dieser SunRiser ist bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "channel_brightness": { "name": "Kanal {channel} Helligkeit" },
+      "temperature": { "name": "Wassertemperatur" },
+      "temperature_n": { "name": "Temperatur {name}" }
+    },
+    "switch": {
+      "maintenance": { "name": "Wartung" },
+      "effect_thunder": { "name": "Gewitter" },
+      "effect_moon": { "name": "Mond" },
+      "effect_clouds": { "name": "Wolken" },
+      "effect_rain": { "name": "Regen" }
+    },
+    "select": {
+      "channel_profile": { "name": "Kanal {channel} Wetterprofil" }
+    }
+  }
+}
