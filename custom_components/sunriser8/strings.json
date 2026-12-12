@@ -9,6 +9,15 @@
           "port": "Port",
           "channels": "Number of channels in use"
         }
+      },
+      "reconfigure": {
+        "title": "Change SunRiser 8 connection",
+        "description": "Use the IP address if the host name does not resolve reliably.",
+        "data": {
+          "host": "Host name or IP address",
+          "port": "Port",
+          "channels": "Number of channels in use"
+        }
       }
     },
     "error": {
@@ -16,24 +25,44 @@
       "not_sunriser": "The device answers but is not a SunRiser 8."
     },
     "abort": {
-      "already_configured": "This SunRiser is already configured."
+      "already_configured": "This SunRiser is already configured.",
+      "wrong_device": "This address belongs to a different SunRiser.",
+      "reconfigure_successful": "Connection updated."
     }
   },
   "entity": {
     "sensor": {
-      "channel_brightness": { "name": "Channel {channel} brightness" },
-      "temperature": { "name": "Water temperature" },
-      "temperature_n": { "name": "Temperature {name}" }
+      "channel_brightness": {
+        "name": "Channel {channel} brightness"
+      },
+      "temperature": {
+        "name": "Water temperature"
+      },
+      "temperature_n": {
+        "name": "Temperature {name}"
+      }
     },
     "switch": {
-      "maintenance": { "name": "Maintenance" },
-      "effect_thunder": { "name": "Thunderstorm" },
-      "effect_moon": { "name": "Moon" },
-      "effect_clouds": { "name": "Clouds" },
-      "effect_rain": { "name": "Rain" }
+      "maintenance": {
+        "name": "Maintenance"
+      },
+      "effect_thunder": {
+        "name": "Thunderstorm"
+      },
+      "effect_moon": {
+        "name": "Moon"
+      },
+      "effect_clouds": {
+        "name": "Clouds"
+      },
+      "effect_rain": {
+        "name": "Rain"
+      }
     },
     "select": {
-      "channel_profile": { "name": "Channel {channel} weather profile" }
+      "channel_profile": {
+        "name": "Channel {channel} weather profile"
+      }
     }
   }
 }

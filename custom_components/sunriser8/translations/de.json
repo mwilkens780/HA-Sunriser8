@@ -9,6 +9,15 @@
           "port": "Port",
           "channels": "Anzahl genutzter Kanäle"
         }
+      },
+      "reconfigure": {
+        "title": "SunRiser-8-Verbindung ändern",
+        "description": "Nimm die IP-Adresse, wenn der Hostname nicht zuverlässig aufgelöst wird.",
+        "data": {
+          "host": "Hostname oder IP-Adresse",
+          "port": "Port",
+          "channels": "Anzahl genutzter Kanäle"
+        }
       }
     },
     "error": {
@@ -16,24 +25,44 @@
       "not_sunriser": "Das Gerät antwortet, ist aber kein SunRiser 8."
     },
     "abort": {
-      "already_configured": "Dieser SunRiser ist bereits eingerichtet."
+      "already_configured": "Dieser SunRiser ist bereits eingerichtet.",
+      "wrong_device": "Unter dieser Adresse antwortet ein anderer SunRiser.",
+      "reconfigure_successful": "Verbindung aktualisiert."
     }
   },
   "entity": {
     "sensor": {
-      "channel_brightness": { "name": "Kanal {channel} Helligkeit" },
-      "temperature": { "name": "Wassertemperatur" },
-      "temperature_n": { "name": "Temperatur {name}" }
+      "channel_brightness": {
+        "name": "Kanal {channel} Helligkeit"
+      },
+      "temperature": {
+        "name": "Wassertemperatur"
+      },
+      "temperature_n": {
+        "name": "Temperatur {name}"
+      }
     },
     "switch": {
-      "maintenance": { "name": "Wartung" },
-      "effect_thunder": { "name": "Gewitter" },
-      "effect_moon": { "name": "Mond" },
-      "effect_clouds": { "name": "Wolken" },
-      "effect_rain": { "name": "Regen" }
+      "maintenance": {
+        "name": "Wartung"
+      },
+      "effect_thunder": {
+        "name": "Gewitter"
+      },
+      "effect_moon": {
+        "name": "Mond"
+      },
+      "effect_clouds": {
+        "name": "Wolken"
+      },
+      "effect_rain": {
+        "name": "Regen"
+      }
     },
     "select": {
-      "channel_profile": { "name": "Kanal {channel} Wetterprofil" }
+      "channel_profile": {
+        "name": "Kanal {channel} Wetterprofil"
+      }
     }
   }
 }

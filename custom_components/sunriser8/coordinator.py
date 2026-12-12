@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from dataclasses import dataclass, field
 import logging
 import math
@@ -24,7 +25,7 @@ from .api import (
     parse_sensor_info,
     parse_weather_profiles,
 )
-from .const import CONF_CHANNELS, CONFIG_REFRESH, DOMAIN, SCAN_INTERVAL
+from .const import CONF_CHANNELS, CONFIG_REFRESH, DOMAIN, RETRY_DELAY, SCAN_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -99,7 +100,14 @@ class SunriserCoordinator(DataUpdateCoordinator[SunriserData]):
 
     async def _async_update_data(self) -> SunriserData:
         try:
-            state = await self.api.get_state()
+            try:
+                state = await self.api.get_state()
+            except SunriserError as err:
+                # A single lost request (Wi-Fi hiccup, slow DNS) should not make
+                # every entity unavailable: try once more before giving up.
+                _LOGGER.debug("Retrying /state after error: %s", err)
+                await asyncio.sleep(RETRY_DELAY)
+                state = await self.api.get_state()
             now = dt_util.utcnow()
             if self._config_ts is None or now - self._config_ts >= CONFIG_REFRESH:
                 await self._read_config()

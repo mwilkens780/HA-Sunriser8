@@ -12,3 +12,5 @@ DEFAULT_CHANNELS = 4
 SCAN_INTERVAL = timedelta(seconds=30)
 # Config (POST /) is ~10x slower and practically never changes.
 CONFIG_REFRESH = timedelta(minutes=15)
+# Pause before the one retry of a failed poll.
+RETRY_DELAY = 3
